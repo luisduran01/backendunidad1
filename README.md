@@ -206,7 +206,9 @@ El asistente disponible en `llm/templates/llm/chatbot.html` está conectado a
 - protege `GROQ_API_KEY` y no la expone al navegador.
 
 Desde el cliente React, el panel **IA y análisis** incluye el botón **Abrir chatbot**
-que lleva a la interfaz Django del dominio real.
+que abre el chat integrado y envía el JWT a `POST /llm/api/chat/`. La interfaz Django
+en `/llm/` sigue disponible para sesiones iniciadas directamente en el backend.
+Configura `GROQ_API_KEY` como variable de entorno del proyecto backend en Vercel.
 
 ### Arquitectura
 

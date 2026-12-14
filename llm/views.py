@@ -2,7 +2,7 @@ import os
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.csrf import csrf_exempt, csrf_protect
 from django.views.decorators.http import require_http_methods
 from django.core.cache import cache
 from rest_framework_simplejwt.authentication import JWTAuthentication
@@ -21,18 +21,29 @@ def chatbot_view(request):
     """Vista principal del chatbot"""
     return render(request, 'llm/chatbot.html')
 
-@csrf_protect
+@csrf_exempt
 @require_http_methods(["POST"])
 def chat_api(request):
     """API endpoint para procesar mensajes del chatbot"""
+    authorization = request.headers.get('Authorization', '')
+    if authorization.startswith('Bearer '):
+        return _chat_api_response(request)
+    return csrf_protect(_chat_api_response)(request)
+
+
+@require_http_methods(["POST"])
+def _chat_api_response(request):
     try:
-        user = request.user if request.user.is_authenticated else None
-        if user is None:
-            auth = JWTAuthentication()
-            result = auth.authenticate(request)
+        authorization = request.headers.get('Authorization', '')
+        if authorization.startswith('Bearer '):
+            result = JWTAuthentication().authenticate(request)
             if result is None:
                 return JsonResponse({'error': 'Autenticacion JWT requerida.', 'status': 'error'}, status=401)
             user, _ = result
+        elif request.user.is_authenticated:
+            user = request.user
+        else:
+            return JsonResponse({'error': 'Autenticacion JWT requerida.', 'status': 'error'}, status=401)
 
         data = json.loads(request.body)
         user_message = data.get('message', '')

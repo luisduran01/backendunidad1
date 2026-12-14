@@ -23,14 +23,14 @@
     }
     .kpi-card:hover {
         box-shadow: var(--shadow-md);
-        border-color: #CBD5E1;
+        border-color: var(--color-primary);
     }
     
     .kpi-label {
         font-size: 0.75rem;
         font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-transform: lowercase;
         color: var(--color-text-secondary);
         margin-bottom: 0.5rem;
     }
@@ -71,7 +71,7 @@
     .input-search-custom:focus {
         background-color: var(--color-surface);
         border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        box-shadow: 0 0 0 3px rgba(36, 92, 166, 0.15);
         outline: none;
     }
     
@@ -98,7 +98,7 @@
         border-bottom: 1px solid var(--color-border-subtle);
     }
     .saas-table tbody tr:hover {
-        background-color: #F8FAFC;
+        background-color: var(--color-bg-main);
     }
     
     .product-avatar {
@@ -110,9 +110,9 @@
         justify-content: center;
         font-weight: 600;
         font-size: 0.9rem;
-        background-color: #F1F5F9;
-        color: #475569;
-        border: 1px solid #E2E8F0;
+        background-color: #edf3fa;
+        color: var(--color-primary-hover);
+        border: 1px solid var(--color-border);
     }
     
     .chip-code {
@@ -148,19 +148,19 @@
         font-weight: 500;
     }
     .badge-available {
-        background: #ECFDF5;
-        color: #065F46;
-        border: 1px solid #A7F3D0;
+        background: #d1e7dd;
+        color: #146c43;
+        border: 1px solid #a3cfbb;
     }
     .badge-critical {
-        background: #FFFBEB;
-        color: #92400E;
-        border: 1px solid #FDE68A;
+        background: #fff3cd;
+        color: #664d03;
+        border: 1px solid #ffecb5;
     }
     .badge-out {
-        background: #FEF2F2;
-        color: #991B1B;
-        border: 1px solid #FECACA;
+        background: #f8d7da;
+        color: #842029;
+        border: 1px solid #f1aeb5;
     }
     
     .btn-icon-action {
@@ -180,7 +180,7 @@
     .btn-icon-action:hover {
         background: var(--color-bg-main);
         color: var(--color-text-main);
-        border-color: #CBD5E1;
+        border-color: var(--color-border);
     }
     .btn-icon-sell:hover {
         background: var(--color-success);
@@ -235,7 +235,7 @@
                         Catálogo activo
                     </div>
                 </div>
-                <div class="kpi-icon-wrapper" style="background: #F1F5F9; color: #475569;">
+                <div class="kpi-icon-wrapper" style="background: #edf3fa; color: var(--color-primary-hover);">
                     <i class="bi bi-boxes"></i>
                 </div>
             </div>
@@ -257,7 +257,7 @@
                         {% endif %}
                     </div>
                 </div>
-                <div class="kpi-icon-wrapper" style="background: {% if productos_agotados > 0 %}#FEF2F2{% else %}#F1F5F9{% endif %}; color: {% if productos_agotados > 0 %}#DC2626{% else %}#475569{% endif %};">
+                <div class="kpi-icon-wrapper" style="background: {% if productos_agotados > 0 %}#f8d7da{% else %}#edf3fa{% endif %}; color: {% if productos_agotados > 0 %}#842029{% else %}var(--color-primary-hover){% endif %};">
                     <i class="bi bi-exclamation-triangle"></i>
                 </div>
             </div>
@@ -275,7 +275,7 @@
                         Valoración comercial
                     </div>
                 </div>
-                <div class="kpi-icon-wrapper" style="background: #F1F5F9; color: #475569;">
+                <div class="kpi-icon-wrapper" style="background: #edf3fa; color: var(--color-primary-hover);">
                     <i class="bi bi-currency-dollar"></i>
                 </div>
             </div>

@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acceso al asistente IA</title>
   <style>
-    body { margin:0; min-height:100vh; display:grid; place-items:center; font-family:system-ui,sans-serif; background:#eef2f0; color:#17362d }
-    form { width:min(360px,calc(100vw - 40px)); padding:32px; border-radius:18px; background:white; box-shadow:0 18px 50px #17362d20 }
-    h1 { margin-top:0 } label { display:block; margin:16px 0 6px } input { width:100%; padding:12px; border:1px solid #ccd7d2; border-radius:8px }
-    button { width:100%; margin-top:20px; border:0; border-radius:8px; padding:13px; background:#225c4c; color:white; font-weight:700 }
-    .error { color:#9a3d35 }
+    :root { color-scheme: light; --page: #f5f7fa; --ink: #202a35; --muted: #637083; --line: #dce3eb; --blue: #245ca6; --blue-dark: #19477f; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--page); color:var(--ink) }
+    form { width:min(360px,calc(100vw - 40px)); padding:32px; border:1px solid var(--line); border-radius:.55rem; background:white }
+    h1 { margin-top:0; letter-spacing:-.02em } label { display:block; margin:16px 0 6px } input { width:100%; padding:12px; border:1px solid var(--line); border-radius:.4rem; color:var(--ink) }
+    input:focus-visible, button:focus-visible { outline:3px solid rgba(36,92,166,.45); outline-offset:2px }
+    button { width:100%; margin-top:20px; border:0; border-radius:.4rem; padding:13px; background:var(--blue); color:white; font-weight:600; cursor:pointer }
+    button:hover { background:var(--blue-dark) }
+    .error { color:#842029 }
   </style>
 </head>
 <body>
