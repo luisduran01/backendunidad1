@@ -88,7 +88,7 @@ def _chat_api_response(request):
         )
 
         client = Groq(api_key=api_key)
-        model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+        model = os.getenv("GROQ_MODEL") or "openai/gpt-oss-20b"
         
         completion = client.chat.completions.create(
             model=model,

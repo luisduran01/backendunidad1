@@ -53,12 +53,13 @@ class AnalisisInventarioView(APIView):
             "resumen (texto breve), alertas (lista de strings), recomendaciones "
             "(lista de strings). Identifica agotados, criticos y acciones concretas."
         )
+        model = os.getenv('GROQ_MODEL') or 'openai/gpt-oss-20b'
 
         try:
             from groq import Groq
             client = Groq(api_key=api_key)
             completion = client.chat.completions.create(
-                model=os.getenv('GROQ_MODEL', 'llama-3.1-8b-instant'),
+                model=model,
                 temperature=0.2,
                 response_format={'type': 'json_object'},
                 messages=[
@@ -90,7 +91,7 @@ class AnalisisInventarioView(APIView):
             alertas=parsed['alertas'],
             recomendaciones=parsed['recomendaciones'],
             snapshot=snapshot,
-            modelo=os.getenv('GROQ_MODEL', 'llama-3.1-8b-instant'),
+            modelo=model,
         )
         return Response({
             'id': analisis.id,

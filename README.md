@@ -164,12 +164,23 @@ inválida o caída: `502`. El endpoint admite 5 solicitudes por usuario cada hor
 
 ```dotenv
 GROQ_API_KEY=<clave creada en GroqCloud>
-GROQ_MODEL=llama-3.1-8b-instant
+GROQ_MODEL=openai/gpt-oss-20b
 ```
 
 Nunca copie la clave al frontend ni la incluya en Git. Configure `GROQ_API_KEY` localmente
 en `.env` y en los secretos del proveedor público. `backendunidad1/.env.example` contiene
 solo nombres de variables y placeholders.
+
+### Costos de IA
+
+Para mantener el uso de IA sin costo, la cuenta de Groq debe permanecer en el plan Free,
+que tiene límites de uso. El plan Developer es de pago por consumo. Aunque el identificador
+`openai/gpt-oss-20b` incluye el nombre OpenAI, esta aplicación lo consulta mediante GroqCloud
+y no utiliza la API de OpenAI. Revisa también los planes del proveedor de hosting y de la
+base de datos: sus costos son independientes del código.
+
+Consulta los [límites de uso](https://console.groq.com/docs/rate-limits) y la
+[información de facturación de Groq](https://console.groq.com/docs/billing-faqs).
 
 ### Pruebas HTTP rápidas
 

@@ -392,18 +392,16 @@
         }
 
         // Función para agregar mensaje al chat
-        function addMessage(content, isUser) {
+        function addMessage(content, isUser, renderMarkdown = true) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
             
             const contentDiv = document.createElement('div');
             contentDiv.className = 'message-content';
             
-            if (isUser) {
-                // Mensajes del usuario en texto plano
+            if (isUser || !renderMarkdown) {
                 contentDiv.textContent = content;
             } else {
-                // Mensajes del bot con renderizado de Markdown
                 contentDiv.innerHTML = marked.parse(content);
             }
             
@@ -468,19 +466,24 @@
                     body: JSON.stringify({ message: message })
                 });
                 
-                const data = await response.json();
-                
-                // Ocultar indicador de escritura
-                hideTypingIndicator();
-                
-                if (data.status === 'success') {
-                    addMessage(data.response, false);
-                } else {
-                    addMessage('Lo siento, hubo un error al procesar tu mensaje.', false);
+                const data = await response.json().catch(() => null);
+                if (!response.ok || data?.status !== 'success') {
+                    throw new Error(
+                        data?.error || data?.detail || `El servidor respondió con estado ${response.status}.`
+                    );
                 }
+                if (typeof data.response !== 'string' || !data.response.trim()) {
+                    throw new Error('El asistente devolvió una respuesta vacía.');
+                }
+
+                hideTypingIndicator();
+                addMessage(data.response, false);
             } catch (error) {
                 hideTypingIndicator();
-                addMessage('Error de conexión. Por favor, intenta de nuevo.', false);
+                const errorMessage = error instanceof Error
+                    ? error.message
+                    : 'No fue posible procesar tu mensaje.';
+                addMessage(errorMessage, false, false);
                 console.error('Error:', error);
             } finally {
                 // Rehabilitar input
@@ -504,7 +507,7 @@
         // Remover mensaje de bienvenida al primer mensaje
         let firstMessage = true;
         const originalAddMessage = addMessage;
-        addMessage = function(content, isUser) {
+        addMessage = function(content, isUser, renderMarkdown = true) {
             if (firstMessage && isUser) {
                 const welcomeMessage = document.querySelector('.welcome-message');
                 if (welcomeMessage) {
@@ -512,7 +515,7 @@
                 }
                 firstMessage = false;
             }
-            originalAddMessage(content, isUser);
+            originalAddMessage(content, isUser, renderMarkdown);
         };
 
         // Focus en el input al cargar

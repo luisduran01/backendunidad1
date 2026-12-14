@@ -31,7 +31,7 @@ class LlmChatApiTest(TestCase):
             choices=[SimpleNamespace(message=SimpleNamespace(content='Hay tres productos críticos.'))]
         )
 
-        with patch.dict('os.environ', {'GROQ_API_KEY': 'test-key'}), \
+        with patch.dict('os.environ', {'GROQ_API_KEY': 'test-key', 'GROQ_MODEL': ''}), \
                 patch('llm.views.Groq') as groq:
             groq.return_value.chat.completions.create.return_value = completion
             response = client.post(
@@ -43,6 +43,10 @@ class LlmChatApiTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['response'], 'Hay tres productos críticos.')
+        self.assertEqual(
+            groq.return_value.chat.completions.create.call_args.kwargs['model'],
+            'openai/gpt-oss-20b',
+        )
         self.assertTrue(ConversacionIA.objects.filter(usuario=self.user).exists())
 
     def test_chat_con_sesion_sigue_exigiendo_csrf(self):
